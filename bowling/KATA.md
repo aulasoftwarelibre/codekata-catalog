@@ -1,38 +1,39 @@
 ---
-nivel: 2
-practica: tdd, diseño
+level: 2
+practices: tdd, design
+constraints: no-if, no-loops, no-primitives, no-getters, object-calisthenics, baby-steps, tcr, tdd-as-if-you-meant-it, ping-pong, mute-ping-pong, no-mouse
 ---
 
 # Bowling
 
-Calcula la puntuación de una partida de bolos de un solo jugador.
+Calculate the score of a single-player bowling game.
 
-## Reglas
+## Rules
 
-- La partida tiene 10 turnos. En cada uno hay hasta dos tiradas para derribar 10 bolos.
-- **Turno normal:** si quedan bolos en pie, suma los derribados.
-- **Semipleno** (_spare_): si caen los 10 en dos tiradas, suma 10 más los bolos de la siguiente tirada.
-- **Pleno** (_strike_): si caen los 10 en la primera tirada, acaba el turno y suma 10 más los bolos de las dos tiradas siguientes.
-- **Décimo turno:** un semipleno da derecho a una tirada extra y un pleno, a dos. Solo sirven para calcular la bonificación.
+- A game has 10 frames. In each one there are up to two rolls to knock down 10 pins.
+- **Open frame:** if any pins are left standing, it scores the pins knocked down.
+- **Spare:** if all 10 fall in two rolls, it scores 10 plus the pins of the next roll.
+- **Strike:** if all 10 fall on the first roll, the frame ends and it scores 10 plus the pins of the next two rolls.
+- **Tenth frame:** a spare earns one extra roll and a strike, two. They only count towards the bonus.
 
-La clase `Game` tiene dos métodos:
+The `Game` class has two methods:
 
-- `roll(pins)` registra los bolos derribados en una tirada.
-- `score()` devuelve la puntuación total. Solo se llama al acabar la partida.
+- `roll(pins)` records the pins knocked down in a roll.
+- `score()` returns the total score. It is only called at the end of the game.
 
-Puedes suponer que todas las tiradas son válidas.
+You can assume that all rolls are valid.
 
-## Ejemplos
+## Examples
 
-| Partida               | Puntuación |
-| --------------------- | ---------- |
-| 20 tiradas de 0       | 0          |
-| 20 tiradas de 1       | 20         |
-| 6, 4, 3 y el resto 0  | 16         |
-| 10, 2, 5 y el resto 0 | 24         |
-| 21 tiradas de 5       | 150        |
-| 12 plenos             | 300        |
+| Game                    | Score |
+| ----------------------- | ----- |
+| 20 rolls of 0           | 0     |
+| 20 rolls of 1           | 20    |
+| 6, 4, 3 and the rest 0  | 16    |
+| 10, 2, 5 and the rest 0 | 24    |
+| 21 rolls of 5           | 150   |
+| 12 strikes              | 300   |
 
-## Origen
+## Origin
 
-Adaptación de [The Bowling Game Kata](http://butunclebob.com/ArticleS.UncleBob.TheBowlingGameKata) de Robert C. Martin.
+Adapted from [The Bowling Game Kata](http://butunclebob.com/ArticleS.UncleBob.TheBowlingGameKata) by Robert C. Martin.

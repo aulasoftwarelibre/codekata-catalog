@@ -1,57 +1,58 @@
 ---
-nivel: 3
-practica: refactorización, tests de caracterización
+level: 3
+practices: refactoring, characterization tests
+constraints: no-if, no-else, one-indentation-level, short-methods, baby-steps, tcr, no-mouse
 ---
 
-# Gilded Rose
+# Gilded Rose Requirements Specification
 
-Te damos la bienvenida al equipo de Gilded Rose, una pequeña posada bien situada en una gran ciudad y regentada por la amable Allison. También compramos y vendemos artículos de los mejores proveedores. Por desgracia, van perdiendo calidad a medida que se acerca su fecha límite de venta.
+Hi and welcome to team Gilded Rose. As you know, we are a small inn with a prime location in a prominent city ran by a friendly innkeeper named Allison. We also buy and sell only the finest goods. Unfortunately, our goods are constantly degrading in `Quality` as they approach their sell by date.
 
-Un programa nos actualiza el inventario. Lo escribió Leeroy pero hace tiempo que nos dejó y ahora está en busca de nuevas aventuras. Te toca a ti ampliarlo para que podamos vender un nuevo tipo de artículo.
+We have a system in place that updates our inventory for us. It was developed by a no-nonsense type named Leeroy, who has moved on to new adventures. Your task is to add the new feature to our system so that we can begin selling a new category of items. First an introduction to our system:
 
-## Cómo funciona
+- All `items` have a `SellIn` value which denotes the number of days we have to sell the `items`
+- All `items` have a `Quality` value which denotes how valuable the item is
+- At the end of each day our system lowers both values for every item
 
-- Cada artículo tiene un plazo de venta (`sell in`): los días que quedan para venderlo.
-- También tiene una calidad (`quality`), que indica lo valioso que es.
-- Al final de cada día, el programa resta 1 a los dos valores.
+Pretty simple, right? Well this is where it gets interesting:
 
-Fácil, ¿no? Pues ahora viene lo interesante:
+- Once the sell by date has passed, `Quality` degrades twice as fast
+- The `Quality` of an item is never negative
+- **"Aged Brie"** actually increases in `Quality` the older it gets
+- The `Quality` of an item is never more than `50`
+- **"Sulfuras"**, being a legendary item, never has to be sold or decreases in `Quality`
+- **"Backstage passes"**, like aged brie, increases in `Quality` as its `SellIn` value approaches;
+  - `Quality` increases by `2` when there are `10` days or less and by `3` when there are `5` days or less but
+  - `Quality` drops to `0` after the concert
 
-- Una vez vencido el plazo, la calidad baja el doble de rápido.
-- La calidad nunca es negativa.
-- **Aged Brie** gana calidad cuanto más envejece.
-- La calidad nunca pasa de 50.
-- **Sulfuras** es un artículo legendario: ni hay que venderlo ni pierde calidad.
-- **Backstage passes**, como el Aged Brie, gana calidad a medida que se acerca el concierto: 2 al día cuando quedan 10 días o menos y 3 cuando quedan 5 o menos. Después del concierto, su calidad cae a 0.
+We have recently signed a supplier of conjured items. This requires an update to our system:
 
-Una aclaración: aunque ningún artículo puede subir de 50, Sulfuras es legendario y su calidad es siempre 80.
+- **"Conjured"** items degrade in `Quality` twice as fast as normal items
 
-## Tu tarea
+Feel free to make any changes to the `UpdateQuality` method and add any new code as long as everything still works correctly. However, do not alter the `Item` class or `Items` property as those belong to the goblin in the corner who will insta-rage and one-shot you as he doesn't believe in shared code ownership (you can make the `UpdateQuality` method and `Items` property static if you like, we'll cover for you).
 
-Acabamos de fichar a un proveedor de artículos conjurados, así que hay que actualizar el programa:
+Just for clarification, an item can never have its `Quality` increase above `50`, however **"Sulfuras"** is a legendary item and as such its `Quality` is `80` and it never alters.
 
-- Los artículos **Conjured** pierden calidad el doble de rápido que los normales.
+## Before you start
 
-Cambia lo que quieras en `UpdateQuality` y añade el código que necesites, siempre que todo siga funcionando. Eso sí, no toques la clase `Item` ni la propiedad `items`: son del duende del rincón, que no cree en eso de compartir el código y te fulminaría de un solo golpe en un ataque de ira. Si quieres hacer estáticos el método y la propiedad `items`, adelante: nosotros te cubrimos.
+The program has no tests. Before adding anything, cover what it already does with tests and refactor until the change is easy.
 
-El programa no tiene tests. Antes de añadir nada, protege con ellos lo que ya hace y refactoriza hasta que el cambio sea fácil.
+## How to protect the code
 
-## Cómo proteger el código
+Choose one of these techniques:
 
-Elige una de estas técnicas:
+- **Characterization tests:** write a test for each rule, based on what the code does now.
+- **Golden master:** save the full output of the program and check that it doesn't change.
 
-- **Tests de caracterización:** escribe un test para cada regla, con lo que el código hace ahora.
-- **Golden master:** guarda la salida completa del programa y comprueba que no cambia.
-
-En los dos casos, usa la cobertura para ver si queda alguna rama sin ejecutar.
+Either way, use coverage to see whether any branch is never executed.
 
 ### Golden master
 
-Escribe una función `simulate` que cree varios artículos, deje pasar los días y devuelva el estado de cada día como texto. Decide tú qué artículos y cuántos días hacen falta.
+Write a function `simulate` that creates several items, lets the days go by and returns the state of each day as text. Decide which items and how many days you need.
 
-El test guarda la salida la primera vez y la compara en las siguientes. Sube al repo el fichero que genera.
+The test saves the output the first time and compares it from then on. Commit the file it generates.
 
-En Python:
+In Python:
 
 ```python
 from pathlib import Path
@@ -66,7 +67,7 @@ def test_output_does_not_change() -> None:
     assert output == APPROVED.read_text(encoding="utf-8")
 ```
 
-En TypeScript:
+In TypeScript:
 
 ```ts
 it('does not change the output', () => {
@@ -74,12 +75,12 @@ it('does not change the output', () => {
 })
 ```
 
-Si incluyes un artículo conjurado, la salida cambiará al añadir la regla nueva. Revisa las diferencias y, si son las esperadas, aprueba la nueva salida: en Python, borra el fichero y repite el test; en TypeScript, ejecuta `pnpm vitest run -u`.
+If you include a conjured item, the output will change when you add the new rule. Review the differences and, if they are what you expected, approve the new output: in Python, delete the file and run the test again; in TypeScript, run `pnpm vitest run -u`.
 
-## Al terminar
+## When you finish
 
-Borra el comentario del principio del fichero que desactiva reglas del linter y corrige lo que aparezca.
+Delete the comment at the top of the file that disables linter rules, and fix whatever comes up.
 
-## Origen
+## Origin
 
-Kata de Terry Hughes. El enunciado y el código son una adaptación de [GildedRose-Refactoring-Kata](https://github.com/emilybache/GildedRose-Refactoring-Kata) de Emily Bache, con licencia MIT (en `LICENSES/`).
+Kata by Terry Hughes. The requirements are the original text from Emily Bache's [GildedRose-Refactoring-Kata](https://github.com/emilybache/GildedRose-Refactoring-Kata) and the code is adapted from it, both under the MIT license (in `LICENSES/`). The sections from "Before you start" onwards are ours.
