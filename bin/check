@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Comprueba todas las katas de un lenguaje sobre su template.
+# Uso: bin/check <python|typescript> [ruta o URL del template]
+set -euo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+lang="$1"
+template="${2:-https://github.com/aulasoftwarelibre/codekata-template-$lang.git}"
+
+case "$lang" in
+  python) setup=(mise run setup) ci=(mise run ci) ;;
+  typescript) setup=(pnpm install --frozen-lockfile) ci=(pnpm run ci) ;;
+  *) echo "Lenguaje desconocido: $lang" >&2 && exit 1 ;;
+esac
+
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+git clone --quiet --branch main "$template" "$work/repo"
+cd "$work/repo"
+git config user.name check
+git config user.email check@example.com
+
+mise trust --quiet
+mise install
+mise exec -- "${setup[@]}"
+
+constraints=()
+for file in "$root"/restricciones/*.md; do constraints+=("$(basename "$file" .md)"); done
+
+failed=()
+for dir in "$root"/*/"$lang"/; do
+  kata="$(basename "$(dirname "$dir")")"
+  echo "── $kata"
+  "$root/bin/kata" "$lang" "$kata" "${constraints[@]}"
+  mise exec -- "${ci[@]}" || failed+=("$kata")
+  git reset --quiet --hard
+done
+
+((${#failed[@]} == 0)) || { echo "✗ Fallan: ${failed[*]}" >&2 && exit 1; }
+echo "✓ Todas las katas de $lang pasan"

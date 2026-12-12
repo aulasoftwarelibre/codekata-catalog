@@ -1,0 +1,77 @@
+#!/usr/bin/env bash
+# Uso: bin/kata <lenguaje> [kata] [restricción...]
+set -euo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+die() {
+  echo "✗ $*" >&2
+  exit 1
+}
+
+field() { sed -n "s/^$2: //p" "$root/$1/KATA.md"; }
+
+list_katas() {
+  local dir kata
+  for dir in "$root"/*/"$lang"/; do
+    kata="$(basename "$(dirname "$dir")")"
+    printf '%s  %-20s %s\n' "$(field "$kata" nivel)" "$kata" "$(field "$kata" practica)"
+  done | sort
+}
+
+list_constraints() { basename -s .md "$root"/restricciones/*.md; }
+
+(($# > 0)) || die "Uso: bin/kata <lenguaje> [kata] [restricción...]"
+lang="$1"
+shift
+
+cd "$(git rev-parse --show-toplevel)"
+
+if (($# == 0)); then
+  if ! [[ -t 0 && -t 1 ]] || ! command -v gum >/dev/null; then
+    printf 'KATAS (nivel, nombre, qué practica)\n%s\n\nRESTRICCIONES\n%s\n' \
+      "$(list_katas)" "$(list_constraints)"
+    exit
+  fi
+  kata="$(list_katas | gum choose --header '¿Qué kata quieres hacer?' | awk '{ print $2 }')"
+  constraints="$(list_constraints | gum choose --no-limit \
+    --header '¿Alguna restricción? (x para marcar, intro para seguir)')"
+  # shellcheck disable=SC2086
+  set -- "$kata" $constraints
+fi
+
+kata="$1"
+shift
+
+[[ -d "$root/$kata/$lang" ]] || die "No existe la kata «$kata» para $lang."
+for constraint in "$@"; do
+  [[ -f "$root/restricciones/$constraint.md" ]] || die "No existe la restricción «$constraint»."
+done
+
+branch="kata/$kata"
+for constraint in "$@"; do branch+="-$constraint"; done
+
+[[ -z "$(git status --porcelain)" ]] ||
+  die "Tienes cambios sin commitear. Haz commit antes de cambiar de kata."
+git show-ref --verify --quiet refs/heads/main || die "No encuentro la rama main."
+! git show-ref --verify --quiet "refs/heads/$branch" ||
+  die "Ya has empezado esta kata. Para volver a ella: git switch $branch"
+git var GIT_AUTHOR_IDENT >/dev/null || die "Configura tu nombre y correo en git."
+
+git switch --quiet --create "$branch" main
+echo "✓ Rama $branch creada desde main"
+
+awk 'n < 2 && /^---$/ { n++; next } n == 2 && (body || NF) { body = 1; print }' \
+  "$root/$kata/KATA.md" >KATA.md
+for constraint in "$@"; do
+  echo
+  cat "$root/restricciones/$constraint.md"
+done >>KATA.md
+echo "✓ Enunciado en KATA.md"
+
+git rm -rq --ignore-unmatch -- src tests ':!*__init__.py' ':!*py.typed'
+cp -R "$root/$kata/$lang/." .
+git add --all
+# Sin hooks: el esqueleto ya viene revisado por la CI del catálogo
+git commit --quiet --no-verify --message "Start $kata kata"
+echo "✓ Esqueleto listo"
