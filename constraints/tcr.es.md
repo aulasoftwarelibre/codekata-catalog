@@ -2,9 +2,9 @@
 
 Cada vez que ejecutes los tests, usa este comando:
 
-    git add . && { mise run test:ci && git commit --no-verify -m tcr || git reset --hard; }
+    mise run tcr
 
-En TypeScript, cambia `mise run test:ci` por `pnpm run test:ci`. Si los tests pasan, hace commit. Si alguno falla, **pierdes todo lo que hayas escrito desde el último commit**, también el test.
+Si los tests pasan, hace commit. Si alguno falla, **pierdes todo lo que hayas escrito desde el último commit**, también el test.
 
 **Para qué sirve:** enseña a avanzar con cambios muy pequeños y a no salir nunca del verde.
 

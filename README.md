@@ -72,7 +72,7 @@ Contributions in English are enough: if a translation is missing, the English te
        bin/check python
        bin/check typescript
 
-To add a constraint, create `constraints/<name>.md` and, if you can, `constraints/<name>.es.md`. Then add it to the table in both READMEs and to the front matter of the katas it suits. If it suits any kata, put `general: true` in its own front matter instead.
+To add a constraint, create `constraints/<name>.md` and, if you can, `constraints/<name>.es.md`. Then add it to the table in both READMEs and to the front matter of the katas it suits. If it suits any kata, put `general: true` in its own front matter instead. If it needs files, such as a mise task, put them in `constraints/<name>/python/` and `constraints/<name>/typescript/`: they are copied along with the skeleton.
 
 To try your local catalog from a template:
 
