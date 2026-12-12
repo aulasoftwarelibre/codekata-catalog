@@ -1,3 +1,7 @@
+---
+general: true
+---
+
 ## Constraint: no mouse
 
 You can't use the mouse or the trackpad, except to discover a shortcut you don't know.

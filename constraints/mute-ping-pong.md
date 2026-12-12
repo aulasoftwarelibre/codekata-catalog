@@ -1,3 +1,7 @@
+---
+general: true
+---
+
 ## Constraint: mute ping-pong
 
 Work in pairs without talking, gesturing or writing comments. You can only communicate through code and tests:

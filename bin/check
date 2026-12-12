@@ -24,6 +24,7 @@ mise trust --quiet
 mise install
 mise exec -- "${setup[@]}"
 
+general="$(grep -l '^general: true$' "$root"/constraints/*.md | sed 's|.*/||; s|\.md$||')"
 failed=()
 for dir in "$root"/*/"$lang"/; do
   kata="$(basename "$(dirname "$dir")")"
@@ -31,7 +32,7 @@ for dir in "$root"/*/"$lang"/; do
   for locale in en es; do
     echo "── $kata ($locale)"
     # shellcheck disable=SC2086
-    CODEKATA_LANG=$locale "$root/bin/kata" "$lang" "$kata" $constraints
+    CODEKATA_LANG=$locale "$root/bin/kata" "$lang" "$kata" $constraints $general
     mise exec -- "${ci[@]}" || failed+=("$kata ($locale)")
     git reset --quiet --hard
     branch="$(git branch --show-current)"

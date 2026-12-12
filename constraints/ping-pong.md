@@ -1,3 +1,7 @@
+---
+general: true
+---
+
 ## Constraint: ping-pong
 
 Work in pairs:

@@ -1,7 +1,7 @@
 ---
 level: 1
 practices: tdd
-constraints: no-if, no-else, baby-steps, ping-pong, mute-ping-pong, no-mouse
+constraints: no-if, no-else
 ---
 
 # FizzBuzz

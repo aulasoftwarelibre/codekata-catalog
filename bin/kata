@@ -42,7 +42,15 @@ list_katas() {
   done | sort
 }
 
-list_constraints() { field "$root/$1/KATA.md" constraints | tr -d ' ' | tr ',' '\n'; }
+# Those that suit any kata
+list_general_constraints() {
+  grep -l '^general: true$' "$root"/constraints/*.md | sed 's|.*/||; s|\.md$||'
+}
+
+list_constraints() {
+  field "$root/$1/KATA.md" constraints | tr -d ' ' | tr ',' '\n'
+  list_general_constraints
+}
 
 list_katas_with_constraints() {
   local level kata practices
@@ -63,6 +71,8 @@ if (($# == 0)); then
   if ! [[ -t 0 && -t 1 ]] || ! command -v gum >/dev/null; then
     t 'KATAS (level, name, what it practises)' 'KATAS (nivel, nombre, qué practica)'
     list_katas_with_constraints
+    echo
+    echo "$(t 'For any kata' 'Para cualquier kata'): $(list_general_constraints | paste -sd, - | sed 's/,/, /g')"
     exit
   fi
   kata="$(list_katas | gum choose \
