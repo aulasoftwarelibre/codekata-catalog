@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Comprueba todas las katas de un lenguaje sobre su template.
-# Uso: bin/check <python|typescript> [ruta o URL del template]
+# Checks every kata of a language on top of its template.
+# Usage: bin/check <python|typescript> [template path or URL]
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -10,7 +10,7 @@ template="${2:-https://github.com/aulasoftwarelibre/codekata-template-$lang.git}
 case "$lang" in
   python) setup=(mise run setup) ci=(mise run ci) ;;
   typescript) setup=(pnpm install --frozen-lockfile) ci=(pnpm run ci) ;;
-  *) echo "Lenguaje desconocido: $lang" >&2 && exit 1 ;;
+  *) echo "Unknown language: $lang" >&2 && exit 1 ;;
 esac
 
 work="$(mktemp -d)"
@@ -24,17 +24,21 @@ mise trust --quiet
 mise install
 mise exec -- "${setup[@]}"
 
-constraints=()
-for file in "$root"/restricciones/*.md; do constraints+=("$(basename "$file" .md)"); done
-
 failed=()
 for dir in "$root"/*/"$lang"/; do
   kata="$(basename "$(dirname "$dir")")"
-  echo "── $kata"
-  "$root/bin/kata" "$lang" "$kata" "${constraints[@]}"
-  mise exec -- "${ci[@]}" || failed+=("$kata")
-  git reset --quiet --hard
+  constraints="$(sed -n 's/^constraints: //p' "$root/$kata/KATA.md" | tr -d ',')"
+  for locale in en es; do
+    echo "── $kata ($locale)"
+    # shellcheck disable=SC2086
+    CODEKATA_LANG=$locale "$root/bin/kata" "$lang" "$kata" $constraints
+    mise exec -- "${ci[@]}" || failed+=("$kata ($locale)")
+    git reset --quiet --hard
+    branch="$(git branch --show-current)"
+    git switch --quiet main
+    git branch --quiet -D "$branch"
+  done
 done
 
-((${#failed[@]} == 0)) || { echo "✗ Fallan: ${failed[*]}" >&2 && exit 1; }
-echo "✓ Todas las katas de $lang pasan"
+((${#failed[@]} == 0)) || { echo "✗ Failed: ${failed[*]}" >&2 && exit 1; }
+echo "✓ All $lang katas pass"

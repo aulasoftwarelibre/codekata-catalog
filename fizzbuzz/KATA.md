@@ -1,34 +1,35 @@
 ---
-nivel: 1
-practica: tdd
+level: 1
+practices: tdd
+constraints: no-if, no-else, baby-steps, ping-pong, mute-ping-pong, no-mouse
 ---
 
 # FizzBuzz
 
-Escribe una función que reciba un número entero positivo y devuelva un texto:
+Write a function that takes a positive integer and returns a string:
 
-- `"Fizz"` si el número es múltiplo de 3.
-- `"Buzz"` si es múltiplo de 5.
-- `"FizzBuzz"` si es múltiplo de 3 y de 5.
-- El propio número, como texto, en cualquier otro caso.
+- `"Fizz"` if the number is a multiple of 3.
+- `"Buzz"` if it is a multiple of 5.
+- `"FizzBuzz"` if it is a multiple of both 3 and 5.
+- The number itself, as a string, in any other case.
 
-## Ejemplos
+## Examples
 
-| Entrada | Salida       |
-| ------- | ------------ |
-| 1       | `"1"`        |
-| 3       | `"Fizz"`     |
-| 5       | `"Buzz"`     |
-| 15      | `"FizzBuzz"` |
+| Input | Output       |
+| ----- | ------------ |
+| 1     | `"1"`        |
+| 3     | `"Fizz"`     |
+| 5     | `"Buzz"`     |
+| 15    | `"FizzBuzz"` |
 
-## Segunda parte
+## Part two
 
-Cuando termines la primera, cambian las reglas:
+Once you finish the first part, the rules change:
 
-- También es `"Fizz"` un número que contenga un 3, como el 13.
-- También es `"Buzz"` un número que contenga un 5, como el 52.
-- Si cumple alguna regla de cada tipo, es `"FizzBuzz"`, como el 51 o el 53.
+- A number that contains a 3, such as 13, is also `"Fizz"`.
+- A number that contains a 5, such as 52, is also `"Buzz"`.
+- If it meets at least one rule of each kind, such as 51 or 53, it is `"FizzBuzz"`.
 
-## Origen
+## Origin
 
-Juego infantil para practicar la división, popular como kata. Más información en [Coding Dojo](https://codingdojo.org/kata/FizzBuzz/).
+A children's game for practising division, popular as a kata. More information at [Coding Dojo](https://codingdojo.org/kata/FizzBuzz/).

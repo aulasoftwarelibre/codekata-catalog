@@ -1,27 +1,59 @@
 #!/usr/bin/env bash
-# Uso: bin/kata <lenguaje> [kata] [restricción...]
+# Usage: bin/kata <language> [kata] [constraint...]
+# CODEKATA_LANG=en|es sets the language of the texts; by default, the system's
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+case "${CODEKATA_LANG:-${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}}" in
+  es*) locale=es ;;
+  *) locale=en ;;
+esac
+
+# Usage: t <english> <spanish>
+t() { if [[ "$locale" == es ]]; then echo "$2"; else echo "$1"; fi; }
 
 die() {
   echo "✗ $*" >&2
   exit 1
 }
 
-field() { sed -n "s/^$2: //p" "$root/$1/KATA.md"; }
+localized() { if [[ -f "$1.$locale.md" ]]; then echo "$1.$locale.md"; else echo "$1.md"; fi; }
+
+# Prints a text without its front matter
+text() {
+  local file
+  file="$(localized "$1")"
+  [[ "$locale" == en || "$file" == *".$locale.md" ]] ||
+    echo "! Sin traducir, se usa el texto en inglés: ${file#"$root"/}" >&2
+  awk 'NR == 1 && /^---$/ { header = 1; next }
+    header { if (/^---$/) header = 0; next }
+    body || NF { body = 1; print }' "$file"
+}
+
+field() { sed -n "s/^$2: //p" "$1"; }
 
 list_katas() {
   local dir kata
   for dir in "$root"/*/"$lang"/; do
     kata="$(basename "$(dirname "$dir")")"
-    printf '%s  %-20s %s\n' "$(field "$kata" nivel)" "$kata" "$(field "$kata" practica)"
+    printf '%s  %-20s %s\n' "$(field "$root/$kata/KATA.md" level)" "$kata" \
+      "$(field "$(localized "$root/$kata/KATA")" practices)"
   done | sort
 }
 
-list_constraints() { basename -s .md "$root"/restricciones/*.md; }
+list_constraints() { field "$root/$1/KATA.md" constraints | tr -d ' ' | tr ',' '\n'; }
 
-(($# > 0)) || die "Uso: bin/kata <lenguaje> [kata] [restricción...]"
+list_katas_with_constraints() {
+  local level kata practices
+  list_katas | while read -r level kata practices; do
+    printf '%s  %-20s %s\n   %s: %s\n' "$level" "$kata" "$practices" \
+      "$(t constraints restricciones)" "$(field "$root/$kata/KATA.md" constraints)"
+  done
+}
+
+(($# > 0)) || die "$(t 'Usage: bin/kata <language> [kata] [constraint...]' \
+  'Uso: bin/kata <lenguaje> [kata] [restricción...]')"
 lang="$1"
 shift
 
@@ -29,13 +61,16 @@ cd "$(git rev-parse --show-toplevel)"
 
 if (($# == 0)); then
   if ! [[ -t 0 && -t 1 ]] || ! command -v gum >/dev/null; then
-    printf 'KATAS (nivel, nombre, qué practica)\n%s\n\nRESTRICCIONES\n%s\n' \
-      "$(list_katas)" "$(list_constraints)"
+    t 'KATAS (level, name, what it practises)' 'KATAS (nivel, nombre, qué practica)'
+    list_katas_with_constraints
     exit
   fi
-  kata="$(list_katas | gum choose --header '¿Qué kata quieres hacer?' | awk '{ print $2 }')"
-  constraints="$(list_constraints | gum choose --no-limit \
-    --header '¿Alguna restricción? (x para marcar, intro para seguir)')"
+  kata="$(list_katas | gum choose \
+    --header "$(t 'Which kata do you want to do?' '¿Qué kata quieres hacer?')" | awk '{ print $2 }')"
+  constraints="$(list_constraints "$kata")"
+  [[ -z "$constraints" ]] || constraints="$(gum choose --no-limit \
+    --header "$(t 'Any constraints? (x to select, enter to continue)' \
+      '¿Alguna restricción? (x para marcar, intro para seguir)')" <<<"$constraints")"
   # shellcheck disable=SC2086
   set -- "$kata" $constraints
 fi
@@ -43,35 +78,40 @@ fi
 kata="$1"
 shift
 
-[[ -d "$root/$kata/$lang" ]] || die "No existe la kata «$kata» para $lang."
+[[ -d "$root/$kata/$lang" ]] ||
+  die "$(t "There is no kata '$kata' for $lang." "No existe la kata «$kata» para $lang.")"
 for constraint in "$@"; do
-  [[ -f "$root/restricciones/$constraint.md" ]] || die "No existe la restricción «$constraint»."
+  [[ "$constraint" != *.* && -f "$root/constraints/$constraint.md" ]] ||
+    die "$(t "There is no constraint '$constraint'." "No existe la restricción «$constraint».")"
 done
 
 branch="kata/$kata"
 for constraint in "$@"; do branch+="-$constraint"; done
 
 [[ -z "$(git status --porcelain)" ]] ||
-  die "Tienes cambios sin commitear. Haz commit antes de cambiar de kata."
-git show-ref --verify --quiet refs/heads/main || die "No encuentro la rama main."
+  die "$(t 'You have uncommitted changes. Commit them before switching katas.' \
+    'Tienes cambios sin commitear. Haz commit antes de cambiar de kata.')"
+git show-ref --verify --quiet refs/heads/main ||
+  die "$(t 'Branch main not found.' 'No encuentro la rama main.')"
 ! git show-ref --verify --quiet "refs/heads/$branch" ||
-  die "Ya has empezado esta kata. Para volver a ella: git switch $branch"
-git var GIT_AUTHOR_IDENT >/dev/null || die "Configura tu nombre y correo en git."
+  die "$(t "You have already started this kata. To go back to it: git switch $branch" \
+    "Ya has empezado esta kata. Para volver a ella: git switch $branch")"
+git var GIT_AUTHOR_IDENT >/dev/null ||
+  die "$(t 'Set your name and email in git.' 'Configura tu nombre y correo en git.')"
 
 git switch --quiet --create "$branch" main
-echo "✓ Rama $branch creada desde main"
+echo "✓ $(t "Branch $branch created from main" "Rama $branch creada desde main")"
 
-awk 'n < 2 && /^---$/ { n++; next } n == 2 && (body || NF) { body = 1; print }' \
-  "$root/$kata/KATA.md" >KATA.md
+text "$root/$kata/KATA" >KATA.md
 for constraint in "$@"; do
   echo
-  cat "$root/restricciones/$constraint.md"
+  text "$root/constraints/$constraint"
 done >>KATA.md
-echo "✓ Enunciado en KATA.md"
+echo "✓ $(t 'Instructions in KATA.md' 'Enunciado en KATA.md')"
 
 git rm -rq --ignore-unmatch -- src tests ':!*__init__.py' ':!*py.typed'
 cp -R "$root/$kata/$lang/." .
 git add --all
-# Sin hooks: el esqueleto ya viene revisado por la CI del catálogo
+# No hooks: the catalog's CI has already checked the skeleton
 git commit --quiet --no-verify --message "Start $kata kata"
-echo "✓ Esqueleto listo"
+echo "✓ $(t 'Skeleton ready' 'Esqueleto listo')"

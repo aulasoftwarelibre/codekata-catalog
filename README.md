@@ -1,47 +1,70 @@
 # codekata-catalog
 
-Catálogo de katas del [Aula de Software Libre de la Universidad de Córdoba](https://www.uco.es/aulasoftwarelibre/). Contiene los enunciados y los esqueletos; se trabaja sobre los templates de [Python](https://github.com/aulasoftwarelibre/codekata-template-python) y [TypeScript](https://github.com/aulasoftwarelibre/codekata-template-typescript).
+[Español](README.es.md)
 
-## Uso
+Start a code kata with a single command, in Python or TypeScript, and make it harder with constraints chosen for each kata. Instructions come in English and Spanish.
 
-Desde un repo creado a partir de uno de los templates:
+A catalog by [Aula de Software Libre de la Universidad de Córdoba](https://www.uco.es/aulasoftwarelibre/). It holds the instructions and the skeletons; you work on top of the [Python](https://github.com/aulasoftwarelibre/codekata-template-python) and [TypeScript](https://github.com/aulasoftwarelibre/codekata-template-typescript) templates.
 
-    mise run kata                        # menú
-    mise run kata fizzbuzz               # una kata
-    mise run kata bowling baby-steps     # una kata con restricciones
+## Usage
 
-El comando crea una rama `kata/...` desde `main`, con el enunciado en `KATA.md` y el esqueleto listo para empezar.
+From a repo created from one of the templates:
+
+    mise run kata                        # menu
+    mise run kata fizzbuzz               # a kata
+    mise run kata bowling baby-steps     # a kata with constraints
+
+The command creates a `kata/...` branch from `main`, with the instructions in `KATA.md` and the skeleton ready to start.
+
+The texts are in Spanish if your system is, and in English otherwise. Set `CODEKATA_LANG` to `en` or `es` to choose:
+
+    CODEKATA_LANG=es mise run kata
 
 ## Katas
 
-| Kata | Nivel | Practica |
+| Kata | Level | Practises |
 | --- | --- | --- |
 | [fizzbuzz](fizzbuzz/KATA.md) | 1 | tdd |
-| [string-calculator](string-calculator/KATA.md) | 1 | tdd, requisitos incrementales |
-| [bowling](bowling/KATA.md) | 2 | tdd, diseño |
-| [gilded-rose](gilded-rose/KATA.md) | 3 | refactorización, tests de caracterización |
+| [string-calculator](string-calculator/KATA.md) | 1 | tdd, incremental requirements |
+| [bowling](bowling/KATA.md) | 2 | tdd, design |
+| [gilded-rose](gilded-rose/KATA.md) | 3 | refactoring, characterization tests |
 
-## Restricciones
+## Constraints
 
-Se pueden combinar con cualquier kata. Nadie comprueba que se cumplan: se comentan en la puesta en común.
+The menu offers the ones recommended for each kata. On the command line you can use any of them. Nobody checks that you follow them: discuss them when you share your solutions.
 
-| Restricción                               | Tipo    |
-| ----------------------------------------- | ------- |
-| [sin-if](restricciones/sin-if.md)         | código  |
-| [baby-steps](restricciones/baby-steps.md) | proceso |
+| Constraint | Type |
+| --- | --- |
+| [no-if](constraints/no-if.md) | code |
+| [no-else](constraints/no-else.md) | code |
+| [one-indentation-level](constraints/one-indentation-level.md) | code |
+| [no-loops](constraints/no-loops.md) | code |
+| [short-methods](constraints/short-methods.md) | code |
+| [no-primitives](constraints/no-primitives.md) | code |
+| [no-getters](constraints/no-getters.md) | code |
+| [object-calisthenics](constraints/object-calisthenics.md) | code |
+| [baby-steps](constraints/baby-steps.md) | process |
+| [tcr](constraints/tcr.md) | process |
+| [tdd-as-if-you-meant-it](constraints/tdd-as-if-you-meant-it.md) | process |
+| [ping-pong](constraints/ping-pong.md) | process |
+| [mute-ping-pong](constraints/mute-ping-pong.md) | process |
+| [no-mouse](constraints/no-mouse.md) | process |
 
-## Añadir una kata
+## Adding a kata
 
-1. Crea `<kata>/KATA.md` con `nivel` (1 a 3) y `practica` en la cabecera. Cita el origen y revisa su licencia antes de copiar nada.
-2. Añade el esqueleto en `<kata>/python/` y `<kata>/typescript/`, con las mismas rutas que en el template. Incluye un test en verde que importe el código.
-3. Añádela a la tabla de este README.
-4. Comprueba que pasa el linter y los tests de cada template:
+Contributions in English are enough: if a translation is missing, the English text is used.
+
+1. Create `<kata>/KATA.md` with `level` (1 to 3), `practices` and `constraints` (the recommended ones, separated by commas) in the front matter. Credit the origin and check its license before copying anything.
+2. If you can, add the Spanish translation in `<kata>/KATA.es.md`, with only `practices` in the front matter.
+3. Add the skeleton in `<kata>/python/` and `<kata>/typescript/`, with the same paths as in the template. Include a passing test that imports the code.
+4. Add it to the table in `README.md` and `README.es.md`.
+5. Check that it passes the linter and the tests of each template:
 
        bin/check python
        bin/check typescript
 
-Para añadir una restricción, crea `restricciones/<nombre>.md` y añádela a su tabla.
+To add a constraint, create `constraints/<name>.md` and, if you can, `constraints/<name>.es.md`. Then add it to the table in both READMEs and to the front matter of the katas it suits.
 
-Para probar el catálogo local desde un template:
+To try your local catalog from a template:
 
     CODEKATA_CATALOG=../codekata-catalog mise run kata fizzbuzz

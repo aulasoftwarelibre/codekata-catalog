@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-  # Detecta cambios en los templates que rompan alguna kata
+  # Catches template changes that break a kata
   schedule:
     - cron: '0 6 * * 1'
   workflow_dispatch:

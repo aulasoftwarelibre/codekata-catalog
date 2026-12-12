@@ -11,5 +11,3 @@ Refactoriza también en ciclos de dos minutos, siempre con los tests en verde.
 **Para qué sirve:** enseña a dividir el problema en pasos pequeños y a no tener miedo de tirar código.
 
 **Pistas:** si pierdes los cambios dos veces seguidas, el paso es demasiado grande. ¿Qué test más sencillo podrías escribir?
-
-**Encaja bien con:** String Calculator y Bowling.

@@ -1,44 +1,45 @@
 ---
-nivel: 1
-practica: tdd, requisitos incrementales
+level: 1
+practices: tdd, incremental requirements
+constraints: no-loops, one-indentation-level, short-methods, baby-steps, tcr, tdd-as-if-you-meant-it, ping-pong, mute-ping-pong, no-mouse
 ---
 
 # String Calculator
 
-Escribe una función `add` que reciba un texto con números y devuelva su suma.
+Write a function `add` that takes a string of numbers and returns their sum.
 
-Haz los pasos en orden y **no leas el siguiente hasta terminar el actual**: parte del ejercicio consiste en adaptar el código a requisitos que no esperabas.
+Do the steps in order and **don't read the next one until you finish the current one**: part of the exercise is adapting your code to requirements you didn't expect.
 
-## Paso 1
+## Step 1
 
-Admite cero, uno o dos números separados por comas. El texto vacío suma 0.
+Accept zero, one or two numbers separated by commas. The empty string adds up to 0.
 
-| Entrada | Salida |
+| Input   | Output |
 | ------- | ------ |
 | `""`    | 0      |
 | `"4"`   | 4      |
 | `"4,7"` | 11     |
 
-## Paso 2
+## Step 2
 
-Admite cualquier cantidad de números.
+Accept any amount of numbers.
 
-## Paso 3
+## Step 3
 
-El salto de línea también vale como separador: `"2\n3,4"` suma 9.
+A newline also works as a separator: `"2\n3,4"` adds up to 9.
 
-## Paso 4
+## Step 4
 
-Se puede elegir otro separador en una primera línea opcional que empieza por `//`: `"//;\n2;5"` suma 7.
+A different separator can be chosen in an optional first line that starts with `//`: `"//;\n2;5"` adds up to 7.
 
-## Paso 5
+## Step 5
 
-Los números negativos no están permitidos. Si hay alguno, lanza un error cuyo mensaje los incluya todos: con `"3,-1,-6"` deben aparecer el -1 y el -6.
+Negative numbers are not allowed. If there are any, throw an error whose message includes all of them: for `"3,-1,-6"`, both -1 and -6 must appear.
 
-## Paso 6
+## Step 6
 
-Ignora los números mayores que 1000: `"2,1001"` suma 2, pero `"2,1000"` suma 1002.
+Ignore numbers greater than 1000: `"2,1001"` adds up to 2, but `"2,1000"` adds up to 1002.
 
-## Origen
+## Origin
 
-Adaptación de la [String Calculator Kata](https://osherove.com/tdd-kata-1/) de Roy Osherove.
+Adapted from the [String Calculator Kata](https://osherove.com/tdd-kata-1/) by Roy Osherove.
