@@ -5,31 +5,36 @@ practica: refactorización, tests de caracterización
 
 # Gilded Rose
 
-Gilded Rose es una posada que compra y vende artículos. Un programa actualiza el inventario al final de cada día: funciona, pero nadie se atreve a tocarlo y no tiene tests.
+Te damos la bienvenida al equipo de Gilded Rose, una pequeña posada bien situada en una gran ciudad y regentada por la amable Allison. También compramos y vendemos artículos de los mejores proveedores. Por desgracia, van perdiendo calidad a medida que se acerca su fecha límite de venta.
 
-Tienes que añadir un tipo de artículo nuevo. Hazlo en este orden:
+Un programa nos actualiza el inventario. Lo escribió Leeroy pero hace tiempo que nos dejó y ahora está en busca de nuevas aventuras. Te toca a ti ampliarlo para que podamos vender un nuevo tipo de artículo.
 
-1. Protege con tests el comportamiento actual.
-2. Refactoriza hasta que el cambio sea fácil.
-3. Añade los artículos conjurados.
+## Cómo funciona
 
-## Reglas actuales
+- Cada artículo tiene un plazo de venta (`sell in`): los días que quedan para venderlo.
+- También tiene una calidad (`quality`), que indica lo valioso que es.
+- Al final de cada día, el programa resta 1 a los dos valores.
 
-Cada artículo tiene un plazo de venta en días (`sell_in` en Python, `sellIn` en TypeScript) y una calidad (`quality`). Cada día bajan los dos en 1, con estas reglas:
+Fácil, ¿no? Pues ahora viene lo interesante:
 
-- Cuando vence el plazo, la calidad baja el doble de rápido.
-- La calidad nunca es negativa ni sube de 50.
-- **Aged Brie** gana 1 de calidad al día, y 2 cuando vence el plazo.
-- **Sulfuras** es legendario: su calidad es siempre 80 y su plazo no cambia.
-- **Backstage passes** gana 1 de calidad al día, 2 si quedan 10 días o menos y 3 si quedan 5 o menos. Después del concierto vale 0.
+- Una vez vencido el plazo, la calidad baja el doble de rápido.
+- La calidad nunca es negativa.
+- **Aged Brie** gana calidad cuanto más envejece.
+- La calidad nunca pasa de 50.
+- **Sulfuras** es un artículo legendario: ni hay que venderlo ni pierde calidad.
+- **Backstage passes**, como el Aged Brie, gana calidad a medida que se acerca el concierto: 2 al día cuando quedan 10 días o menos y 3 cuando quedan 5 o menos. Después del concierto, su calidad cae a 0.
 
-Los nombres completos de los artículos están en el código.
+Una aclaración: aunque ningún artículo puede subir de 50, Sulfuras es legendario y su calidad es siempre 80.
 
-## Artículo nuevo
+## Tu tarea
 
-Los artículos conjurados, como `Conjured Mana Cake`, pierden calidad el doble de rápido que los normales: 2 al día, y 4 cuando vence el plazo.
+Acabamos de fichar a un proveedor de artículos conjurados, así que hay que actualizar el programa:
 
-Puedes cambiar todo el código menos la clase `Item`: es del duende del rincón, que no cree en la propiedad compartida del código.
+- Los artículos **Conjured** pierden calidad el doble de rápido que los normales.
+
+Cambia lo que quieras en `UpdateQuality` y añade el código que necesites, siempre que todo siga funcionando. Eso sí, no toques la clase `Item` ni la propiedad `items`: son del duende del rincón, que no cree en eso de compartir el código y te fulminaría de un solo golpe en un ataque de ira. Si quieres hacer estáticos el método y la propiedad `items`, adelante: nosotros te cubrimos.
+
+El programa no tiene tests. Antes de añadir nada, protege con ellos lo que ya hace y refactoriza hasta que el cambio sea fácil.
 
 ## Cómo proteger el código
 
@@ -77,4 +82,4 @@ Borra el comentario del principio del fichero que desactiva reglas del linter y 
 
 ## Origen
 
-Kata de Terry Hughes. El código es una adaptación de [GildedRose-Refactoring-Kata](https://github.com/emilybache/GildedRose-Refactoring-Kata) de Emily Bache, con licencia MIT (en `LICENSES/`).
+Kata de Terry Hughes. El enunciado y el código son una adaptación de [GildedRose-Refactoring-Kata](https://github.com/emilybache/GildedRose-Refactoring-Kata) de Emily Bache, con licencia MIT (en `LICENSES/`).
