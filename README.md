@@ -6,15 +6,39 @@ Start a code kata with a single command, in Python or TypeScript, and make it ha
 
 A catalog by [Aula de Software Libre de la Universidad de Córdoba](https://www.uco.es/aulasoftwarelibre/). It holds the instructions and the skeletons; you work on top of the [Python](https://github.com/aulasoftwarelibre/codekata-template-python) and [TypeScript](https://github.com/aulasoftwarelibre/codekata-template-typescript) templates.
 
-## Usage
+## Create your repo
 
-From a repo created from one of the templates:
+You need [mise](https://mise.jdx.dev/getting-started.html), installed and activated in your shell. It installs everything else.
+
+**From the command line**, with [gh](https://cli.github.com/):
+
+    gh repo create my-kata --clone --private --template aulasoftwarelibre/codekata-template-typescript
+    cd my-kata
+
+For Python, use `codekata-template-python`.
+
+**From the web**, create the repo from the [TypeScript](https://github.com/new?template_owner=aulasoftwarelibre&template_name=codekata-template-typescript) or [Python](https://github.com/new?template_owner=aulasoftwarelibre&template_name=codekata-template-python) template, then clone it and enter its folder.
+
+Either way, install the dependencies:
+
+    mise trust
+    mise install
+    pnpm install      # TypeScript
+    mise run setup    # Python
+
+## Start a kata
+
+From your repo:
 
     mise run kata                        # menu
     mise run kata fizzbuzz               # a kata
-    mise run kata bowling baby-steps     # a kata with constraints
+    mise run kata gilded-rose tcr        # a kata with constraints
 
 The command creates a `kata/...` branch from `main`, with the instructions in `KATA.md` and the skeleton ready to start.
+
+With the [tcr](constraints/tcr.md) constraint (`test && commit || revert`, by Kent Beck), you also get its task:
+
+    mise run tcr
 
 The texts are in Spanish if your system is, and in English otherwise. Set `CODEKATA_LANG` to `en` or `es` to choose:
 
