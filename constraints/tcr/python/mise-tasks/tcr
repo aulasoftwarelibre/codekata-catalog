@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+#MISE description="Run the tests: commit if they pass, revert if they fail"
+set -uo pipefail
+
+if mise run test:ci; then
+  git add --all
+  git diff --cached --quiet || git commit --quiet --no-verify --message tcr
+else
+  # Staged first so that new files are deleted too
+  git add --all
+  git reset --hard
+  exit 1
+fi

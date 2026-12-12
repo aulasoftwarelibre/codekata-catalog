@@ -72,7 +72,7 @@ Basta con el inglés: si falta la traducción, se usa el texto en inglés.
        bin/check python
        bin/check typescript
 
-Para añadir una restricción, crea `constraints/<nombre>.md` y, si puedes, `constraints/<nombre>.es.md`. Después, añádela a la tabla de los dos README y a la cabecera de las katas en las que encaje. Si vale para todas, pon `general: true` en la cabecera de `constraints/<nombre>.md` en su lugar.
+Para añadir una restricción, crea `constraints/<nombre>.md` y, si puedes, `constraints/<nombre>.es.md`. Después, añádela a la tabla de los dos README y a la cabecera de las katas en las que encaje. Si vale para todas, pon `general: true` en la cabecera de `constraints/<nombre>.md` en su lugar. Si necesita ficheros, como una tarea de mise, ponlos en `constraints/<nombre>/python/` y `constraints/<nombre>/typescript/`: se copian junto con el esqueleto.
 
 Para probar el catálogo local desde un template:
 

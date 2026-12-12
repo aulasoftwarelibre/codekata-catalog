@@ -121,6 +121,9 @@ echo "✓ $(t 'Instructions in KATA.md' 'Enunciado en KATA.md')"
 
 git rm -rq --ignore-unmatch -- src tests ':!*__init__.py' ':!*py.typed'
 cp -R "$root/$kata/$lang/." .
+for constraint in "$@"; do
+  [[ ! -d "$root/constraints/$constraint/$lang" ]] || cp -R "$root/constraints/$constraint/$lang/." .
+done
 git add --all
 # No hooks: the catalog's CI has already checked the skeleton
 git commit --quiet --no-verify --message "Start $kata kata"
