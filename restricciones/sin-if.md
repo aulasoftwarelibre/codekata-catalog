@@ -6,4 +6,4 @@ No puedes usar `if`, `else`, el operador ternario, `match` ni `switch`. Tampoco 
 
 **Pistas:** ¿puedes convertir cada caso en una clase? ¿Y en una entrada de un diccionario?
 
-**Encaja bien con:** FizzBuzz y Bowling.
+**Encaja bien con:** FizzBuzz, Bowling y Gilded Rose.
