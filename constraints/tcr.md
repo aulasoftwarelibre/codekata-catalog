@@ -1,3 +1,7 @@
+---
+general: true
+---
+
 ## Constraint: TCR (`test && commit || revert`)
 
 Every time you run the tests, use this command:

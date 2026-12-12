@@ -1,3 +1,7 @@
+---
+general: true
+---
+
 ## Constraint: baby steps
 
 Set a two-minute timer and repeat this cycle:

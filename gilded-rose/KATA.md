@@ -1,7 +1,7 @@
 ---
 level: 3
 practices: refactoring, characterization tests
-constraints: no-if, no-else, one-indentation-level, short-methods, baby-steps, tcr, no-mouse
+constraints: no-if, no-else, one-indentation-level, short-methods
 ---
 
 # Gilded Rose Requirements Specification
@@ -83,4 +83,4 @@ Delete the comment at the top of the file that disables linter rules, and fix wh
 
 ## Origin
 
-Kata by Terry Hughes. The requirements are the original text from Emily Bache's [GildedRose-Refactoring-Kata](https://github.com/emilybache/GildedRose-Refactoring-Kata) and the code is adapted from it, both under the MIT license (in `LICENSES/`). The sections from "Before you start" onwards are ours.
+Kata by Terry Hughes. The requirements are the original text from Emily Bache's [GildedRose-Refactoring-Kata](https://github.com/emilybache/GildedRose-Refactoring-Kata) and the code is adapted from it, both under the [MIT license](https://github.com/emilybache/GildedRose-Refactoring-Kata/blob/main/license.txt) (in `LICENSES/`). The sections from "Before you start" onwards are ours.

@@ -1,7 +1,7 @@
 ---
 level: 1
 practices: tdd, incremental requirements
-constraints: no-loops, one-indentation-level, short-methods, baby-steps, tcr, tdd-as-if-you-meant-it, ping-pong, mute-ping-pong, no-mouse
+constraints: no-loops, one-indentation-level, short-methods, tdd-as-if-you-meant-it
 ---
 
 # String Calculator

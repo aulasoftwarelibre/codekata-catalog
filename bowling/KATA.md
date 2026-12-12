@@ -1,7 +1,7 @@
 ---
 level: 2
 practices: tdd, design
-constraints: no-if, no-loops, no-primitives, no-getters, object-calisthenics, baby-steps, tcr, tdd-as-if-you-meant-it, ping-pong, mute-ping-pong, no-mouse
+constraints: no-if, no-loops, no-primitives, no-getters, object-calisthenics, tdd-as-if-you-meant-it
 ---
 
 # Bowling

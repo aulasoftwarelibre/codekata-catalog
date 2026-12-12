@@ -81,4 +81,4 @@ Borra el comentario del principio del fichero que desactiva reglas del linter y 
 
 ## Origen
 
-Kata de Terry Hughes. El enunciado y el código son una adaptación de [GildedRose-Refactoring-Kata](https://github.com/emilybache/GildedRose-Refactoring-Kata) de Emily Bache, con licencia MIT (en `LICENSES/`).
+Kata de Terry Hughes. El enunciado y el código son una adaptación de [GildedRose-Refactoring-Kata](https://github.com/emilybache/GildedRose-Refactoring-Kata) de Emily Bache, con [licencia MIT](https://github.com/emilybache/GildedRose-Refactoring-Kata/blob/main/license.txt) (en `LICENSES/`).
