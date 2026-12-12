@@ -19,6 +19,7 @@ El comando crea una rama `kata/...` desde `main`, con el enunciado en `KATA.md` 
 | [fizzbuzz](fizzbuzz/KATA.md) | 1 | tdd |
 | [string-calculator](string-calculator/KATA.md) | 1 | tdd, requisitos incrementales |
 | [bowling](bowling/KATA.md) | 2 | tdd, diseño |
+| [gilded-rose](gilded-rose/KATA.md) | 3 | refactorización, tests de caracterización |
 
 ## Restricciones
 
