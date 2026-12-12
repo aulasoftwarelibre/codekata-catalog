@@ -6,15 +6,39 @@ Empieza una kata con un solo comando, en Python o TypeScript, y hazla más difí
 
 Es un catálogo del [Aula de Software Libre de la Universidad de Córdoba](https://www.uco.es/aulasoftwarelibre/). Contiene los enunciados y los esqueletos; se trabaja sobre los templates de [Python](https://github.com/aulasoftwarelibre/codekata-template-python) y [TypeScript](https://github.com/aulasoftwarelibre/codekata-template-typescript).
 
-## Uso
+## Crea tu repo
 
-Desde un repo creado a partir de uno de los templates:
+Necesitas [mise](https://mise.jdx.dev/getting-started.html), instalado y activado en tu shell. Se encarga de instalar todo lo demás.
+
+**Desde la línea de comandos**, con [gh](https://cli.github.com/):
+
+    gh repo create mi-kata --clone --private --template aulasoftwarelibre/codekata-template-typescript
+    cd mi-kata
+
+Para Python, usa `codekata-template-python`.
+
+**Desde la web**, crea el repo a partir del template de [TypeScript](https://github.com/new?template_owner=aulasoftwarelibre&template_name=codekata-template-typescript) o de [Python](https://github.com/new?template_owner=aulasoftwarelibre&template_name=codekata-template-python); después, clónalo y entra en su carpeta.
+
+En ambos casos, instala las dependencias:
+
+    mise trust
+    mise install
+    pnpm install      # TypeScript
+    mise run setup    # Python
+
+## Empieza una kata
+
+Desde tu repo:
 
     mise run kata                        # menú
     mise run kata fizzbuzz               # una kata
-    mise run kata bowling baby-steps     # una kata con restricciones
+    mise run kata gilded-rose tcr        # una kata con restricciones
 
 El comando crea una rama `kata/...` desde `main`, con el enunciado en `KATA.md` y el esqueleto listo para empezar.
+
+Con la restricción [tcr](constraints/tcr.es.md) (`test && commit || revert`, de Kent Beck) se añade también su tarea:
+
+    mise run tcr
 
 Los textos salen en español si tu sistema está en español y en inglés en el resto de casos. Para elegir, usa `CODEKATA_LANG` con `en` o `es`:
 
